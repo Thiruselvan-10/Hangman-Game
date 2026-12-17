@@ -1,9 +1,34 @@
 import java.util.Scanner;
+import java.io.BufferedReader;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Random;
 public class Hangman {
   public static void main(String[] args){
     Scanner scanner = new Scanner(System.in);
-    String word = "Pizza";
+
+    ArrayList<String> words = new ArrayList<>();
+
+    String filepath = "data.txt";
+    try(BufferedReader reader = new BufferedReader(new FileReader(filepath))){
+      String line;
+      while((line = reader.readLine()) != null){
+        words.add(line.trim());
+      }  
+    }catch(FileNotFoundException e){
+      System.out.println("File not found");
+    }
+    catch(IOException e){
+      System.out.println("Something went wrong!");
+    }
+   
+    Random random = new Random();
+
+    String word = words.get(random.nextInt(words.size()));
+    System.out.println(word);
+    
     int wrongGuess = 0;
     
     ArrayList<Character> list = new ArrayList<>();
